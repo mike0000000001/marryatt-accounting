@@ -1,37 +1,37 @@
-# Marryatt Accounting
+# Marryatt Consulting Services (MCS)
 
-One-page client guide for https://marryatt.ca, using HTML and CSS. No dependencies, installation, or build required.
+A static HTML/CSS website for https://marryatt.ca. No dependencies, database, installation, or build required.
 
-## Before launch
-
-Contact links include email, WhatsApp, and Instagram. Payments direct clients to the link on their QuickBooks invoice or Interac e-Transfer to `ar@marryatt.ca`. QuickBooks options depend on what is enabled on the invoice. Review the descriptions and payment instructions before publishing.
-
-Document submission, booking links, and checklists can be added as new sections when available. No inactive resource buttons are shown.
-
-## Deploy through Cloudflare Pages
-
-In Cloudflare, open Workers & Pages, create a Pages project, and import the GitHub repository `mike0000000001/marryatt-accounting`.
+## Cloudflare Pages deployment
 
 | Setting | Value |
 | --- | --- |
-| Production branch | `main` |
+| Production branch | main |
 | Framework preset | None |
-| Build command | `exit 0` |
-| Build output directory | `public` |
+| Build command | exit 0 |
+| Build output directory | public |
 | Root directory | Leave blank |
 
-Save and deploy. Open the supplied `pages.dev` address to check the page. Future pushes to the production branch deploy automatically.
+Keep existing custom-domain and email DNS configuration unchanged. For a Pages project, no Wrangler deploy command is needed. If using Workers instead of Pages, configure the static assets directory as public and use the Worker project's own deployment configuration; do not assume the two deployment setups are interchangeable.
 
-Then open the Pages project's Custom domains settings and add `marryatt.ca`. Follow Cloudflare's domain instructions. Add `www.marryatt.ca` separately if wanted. Preserve the existing Microsoft 365 MX, TXT, and email CNAME records. Only adjust website-related DNS records as instructed. Review any existing website A/AAAA records for conflicts.
+## Site structure
 
-Official guides:
-- https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
-- https://developers.cloudflare.com/pages/configuration/custom-domains/
+- public/index.html: Home
+- public/services/index.html: Services
+- public/resources/index.html: resource library
+- public/resources/<slug>/index.html: individual resource article
+- public/contact/index.html: contact and existing client payments
+- public/downloads/: downloadable files
+- public/styles.css: shared theme and responsive styles
+- public/site.js: resource search/category filter and compatibility redirects for legacy URL fragments
+- public/assets/: approved MCS logo variants and 04A icons/favicons
 
-## Edit
+## Publish a new resource
 
-- `public/index.html`: page text, contact details, navigation, metadata.
-- `public/styles.css`: colours, layout, and mobile styles.
-- `public/assets/`: supplied logo and favicon variants, copied unchanged.
+1. Copy an existing resource directory and rename it with a short lowercase URL slug.
+2. Update the title, meta description, canonical URL, article content and download panel.
+3. Add the approved file(s) to public/downloads/ and use the exact corresponding URLs in the article; use the HTML download attribute for local downloads. Never commit private customer information or paid downloads to this public repository.
+4. Copy a resource card in public/resources/index.html and update its URL, text, data-category and data-search attributes. Add a category option if needed. Optionally feature it on Home.
+5. Verify the article, links, file and mobile layout. Commit and deploy.
 
-The logo has generous white margins; CSS displays the relevant area without changing the original image. Dark assets are retained for later use. No contact form, analytics, external fonts, or cookies are included in the source.
+The two initial resources are original basic CSV templates, not automated calculators. Contact links and existing invoice payment instructions are retained. There is no contact form, analytics, external font service, or cookie-based tracking. All pages must be served from the site root (use a local web server rather than opening HTML directly).
