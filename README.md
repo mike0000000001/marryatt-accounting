@@ -8,25 +8,26 @@ The refreshed brand uses email-first contact. The existing WhatsApp number and I
 
 Downloadable products, document submission, booking links, and checklists can be added as new sections when available. No inactive resource buttons are shown.
 
-## Deploy through Cloudflare Pages
+## Deploy through Cloudflare Workers (static assets)
 
-In Cloudflare, open Workers & Pages, create a Pages project, and import the GitHub repository `mike0000000001/marryatt-accounting`.
+This repository is connected to the existing Cloudflare Worker named `marryatt-accounting`. Its static website is served directly from `public/`; no compilation or Worker script is necessary.
 
 | Setting | Value |
 | --- | --- |
 | Production branch | `main` |
-| Framework preset | None |
-| Build command | `exit 0` |
-| Build output directory | `public` |
-| Root directory | Leave blank |
+| Root directory | Repository root |
+| Build command | None |
+| Production deploy command | `npx wrangler deploy` |
+| Preview deploy command | `npx wrangler preview` |
 
-Save and deploy. Open the supplied `pages.dev` address to check the page. Future pushes to the production branch deploy automatically.
+The root-level `wrangler.jsonc` identifies the existing Worker, points Wrangler at the static files and enables branch previews. Keep its `name` consistent with the Worker name in the Cloudflare dashboard. Preview deployments should not publish changes to the production branch.
 
-Then open the Pages project's Custom domains settings and add `marryatt.ca`. Follow Cloudflare's domain instructions. Add `www.marryatt.ca` separately if wanted. Preserve the existing Microsoft 365 MX, TXT, and email CNAME records. Only adjust website-related DNS records as instructed. Review any existing website A/AAAA records for conflicts.
+Review the Cloudflare dashboard for preview URLs and for the existing custom domain settings before merging to production. Keep the existing domain and email DNS records; do not create a second Worker or change DNS for this rebrand.
 
 Official guides:
-- https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
-- https://developers.cloudflare.com/pages/configuration/custom-domains/
+- https://developers.cloudflare.com/workers/static-assets/
+- https://developers.cloudflare.com/workers/previews/configuration/
+- https://developers.cloudflare.com/workers/ci-cd/builds/configuration/
 
 ## Edit
 
