@@ -20,7 +20,8 @@ Keep existing custom-domain and email DNS configuration unchanged. For a Pages p
 - public/services/index.html: Services
 - public/resources/index.html: resource library
 - public/resources/<slug>/index.html: individual resource article
-- public/contact/index.html: contact and existing client payments
+- public/contact/index.html: general contact channels
+- public/payments/index.html: client payment information (linked from site footer)
 - public/downloads/: downloadable files
 - public/styles.css: shared theme and responsive styles
 - public/site.js: resource search/category filter and compatibility redirects for legacy URL fragments

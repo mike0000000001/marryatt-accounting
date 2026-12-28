@@ -22,9 +22,13 @@
     category.addEventListener('change', filter);
     filter();
   }
-  // Preserve bookmarks from the original single-page site.
+  // Preserve bookmarks from the original single-page site and former contact payments section.
+  if (['/contact','/contact/'].includes(location.pathname) && location.hash === '#payments') {
+    location.replace('/payments/');
+    return;
+  }
   if (location.pathname === '/' && ['#services','#contact','#payments','#tools'].includes(location.hash)) {
-    const targets = {'#services':'/services/','#contact':'/contact/','#payments':'/contact/#payments','#tools':'/resources/'};
+    const targets = {'#services':'/services/','#contact':'/contact/','#payments':'/payments/','#tools':'/resources/'};
     location.replace(targets[location.hash]);
   }
 })();

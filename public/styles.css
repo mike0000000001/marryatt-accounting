@@ -28,3 +28,20 @@
 .button.contact-outline{background:white;border-color:#a9bedb;color:var(--blue-dark)}
 .button.contact-outline:hover{background:#e9f1ff;border-color:var(--blue-dark)}
 @media(max-width:650px){.service-catalog .two-grid,.home-services{grid-auto-rows:auto}.service-catalog .service-card{padding:23px}.contact-channels{grid-template-columns:1fr}.contact-actions .button{gap:8px;padding:11px 14px}}
+
+/* Compact brand lockup and consistent vector UI icons */
+.brand{gap:17px;max-width:100%}
+.brand .brand-logo{width:153px;height:auto;flex-shrink:0}
+.brand .brand-name{display:block;padding-left:17px;border-left:1px solid #d6dde6}
+.brand .brand-name img{width:240px;height:auto;max-width:100%;display:block}
+.ui-icon{display:inline-block;vertical-align:middle;flex:0 0 auto;width:18px;height:18px}
+.service-icon .ui-icon{width:26px;height:26px}
+.service-icon{width:49px;height:49px}
+.footer-bottom a{display:inline-flex;align-items:center;gap:7px}
+.footer-bottom .ui-icon{width:15px;height:15px}
+.contact-actions .button{gap:8px}
+.contact-actions .ui-icon{width:18px;height:18px}
+.payments-page .plain-card .service-icon{margin-bottom:20px}
+@media(max-width:1000px) and (min-width:801px){.brand .brand-logo{width:135px}.brand .brand-name img{width:200px}nav{gap:22px}.header-inner{gap:24px}}
+@media(max-width:800px){.header-inner{flex-direction:column;align-items:flex-start;gap:8px;padding:17px 0 10px;min-height:0}.header nav{width:100%;justify-content:space-between;gap:12px}.brand .brand-logo{width:135px}.brand .brand-name img{width:225px}}
+@media(max-width:650px){.brand{gap:12px}.brand .brand-logo{width:106px}.brand .brand-name{padding-left:12px;min-width:0}.brand .brand-name img{width:190px;max-width:100%}}
