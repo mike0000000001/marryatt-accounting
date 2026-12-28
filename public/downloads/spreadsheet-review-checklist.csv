@@ -1,0 +1,11 @@
+Area,Review step,Status,Notes
+Inputs,Confirm dates and reporting period,Not started,
+Inputs,Check assumptions and source data,Not started,
+Calculations,Check formulas for errors and inconsistent ranges,Not started,
+Calculations,Review external references and hard-coded values,Not started,
+Calculations,Test representative scenarios,Not started,
+Outputs,Reconcile outputs to source totals where applicable,Not started,
+Outputs,Check labels units and formatting,Not started,
+Sharing,Review filters and hidden rows or columns,Not started,
+Sharing,Remove unnecessary sensitive information,Not started,
+Sharing,Save a versioned copy,Not started,
